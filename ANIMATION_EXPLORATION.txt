@@ -1,0 +1,19 @@
+LOCOMOTIVE ANIMATION — EXPERIMENT GUIDE
+
+Open locomotive_animation.blend in Blender, then press Spacebar to play or pause. Scrub the Timeline to inspect individual frames.
+
+Try these in the Outliner:
+
+1. TRAIN CONTROL — keyframe X to move
+   This is the master controller. Its X position has two keyframes, at frames 1 and 60. Move a keyframe in the Timeline to change the timing; change the X value to alter how far the train travels. The current keyframes use Blender's default ease-in/ease-out interpolation.
+
+2. -1 wheel 1 (or +1 wheel 1)
+   The wheel's quaternion is driven from the controller's X position. It rotates by distance traveled divided by wheel radius, so it stays synchronized with the train rather than being animated separately.
+
+3. -1 connecting rod (or +1 connecting rod)
+   Its X and Z positions are drivers using sine and cosine of the wheel's crank angle. This is a simple kinematic linkage, not a physics simulation.
+
+4. Steam puff 1–4
+   These are ordinary location-and-scale keyframes: each puff rises, expands, then shrinks. They are a simple hand-authored effect, not fluid simulation.
+
+The short preview is 4 seconds at 15 fps and uses low-sample CPU Cycles so it renders quickly. The companion PNG sequence is in locomotive_animation_frames/. The script animate_locomotive.py rebuilds the scene and renders/encodes the MP4; set LOCOMOTIVE_SETUP_ONLY=1 to rebuild and save the editable scene without rendering.
